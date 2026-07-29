@@ -1,0 +1,4 @@
+{% extends 'portal/base.html' %}{% block content %}<div class="page-head"><h1>{{ title }}</h1></div>
+<section class="panel form-panel"><form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{{ form.non_field_errors }}{{ form.as_p }}
+{% if customer_lookup %}<div id="customer-preview" class="lookup-preview" aria-live="polite"></div>{% endif %}
+<div class="actions"><button class="primary" type="submit">Guardar</button><a class="button secondary" href="{{ cancel_url }}">Cancelar</a></div></form></section>{% endblock %}

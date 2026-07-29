@@ -1,0 +1,9 @@
+{% extends 'portal/base.html' %}{% block title %}Inicio · Portal Cloud{% endblock %}{% block content %}
+<h1>Panel principal</h1><p class="muted">La información solo aparece después de una búsqueda autorizada.</p>
+<div class="cards">
+  <a class="card" href="{% if is_client %}{% url 'customer_search' %}?buscar=1{% else %}{% url 'customer_search' %}{% endif %}"><strong>{% if counts.customers != None %}{{ counts.customers }}{% else %}—{% endif %}</strong><span>Clientes</span></a>
+  <a class="card" href="{% url 'order_search' %}"><strong>{% if counts.orders != None %}{{ counts.orders }}{% else %}—{% endif %}</strong><span>Pedidos Cloud</span></a>
+  <a class="card" href="{% url 'service_search' %}"><strong>{% if counts.services != None %}{{ counts.services }}{% else %}—{% endif %}</strong><span>Servicios en planta</span></a>
+  <a class="card" href="{% url 'consumption_list' %}"><strong>{% if counts.files != None %}{{ counts.files }}{% else %}—{% endif %}</strong><span>Archivos de consumo</span></a>
+</div>
+{% endblock %}
